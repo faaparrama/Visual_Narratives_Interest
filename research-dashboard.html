@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Dashboard · Visual Narratives & EFL Reading Interest</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0D1F2D;
+      --navy2: #162535;
+      --teal: #1B6CA8;
+      --coral: #E05C3A;
+      --mint: #4ECDC4;
+      --sand: #F4EFE6;
+      --white: #FAFAFA;
+      --muted: rgba(13, 31, 45, 0.5);
+      --border: rgba(13, 31, 45, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--sand);
+      color: var(--navy);
+      min-height: 100vh;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--navy);
+      padding: 0 0 0 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(13, 31, 45, 0.25);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .topbar-brand {
+      padding: 14px 28px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .topbar-brand .brand-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 14px;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .topbar-brand .brand-sub {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex: 1;
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      padding: 0 22px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-tab:hover {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-tab.active {
+      color: var(--white);
+      border-bottom-color: var(--coral);
+    }
+
+    .nav-tab .tab-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+    }
+
+    .nav-tab.active .tab-num {
+      background: var(--coral);
+      color: white;
+    }
+
+    /* PANELS */
+    .panel {
+      display: none;
+      padding: 44px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .panel.active {
+      display: block;
+      animation: panelIn 0.35s ease;
+    }
+
+    @keyframes panelIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .panel-header {
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+    }
+
+    .panel-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 10px;
+    }
+
+    .panel-header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .panel-header h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+
+    .panel-header p {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 600px;
+      line-height: 1.75;
+    }
+
+    /* CARD GRID */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media(max-width:900px) {
+
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 28px 20px;
+      }
+    }
+
+    @media(max-width:560px) {
+
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 2px 14px rgba(13, 31, 45, 0.06);
+      border: 1px solid var(--border);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 28px rgba(13, 31, 45, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .card h3 em {
+      font-style: italic;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .card .card-icon {
+      font-size: 26px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    /* ACCENT CARDS */
+    .card-navy {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .card-navy h3 {
+      color: var(--white);
+    }
+
+    .card-navy p {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .card-teal {
+      background: var(--teal);
+      color: var(--white);
+      border-color: var(--teal);
+    }
+
+    .card-teal h3 {
+      color: var(--white);
+    }
+
+    .card-teal p {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .card-coral {
+      background: var(--coral);
+      color: var(--white);
+      border-color: var(--coral);
+    }
+
+    .card-coral h3 {
+      color: var(--white);
+    }
+
+    .card-coral p {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* TAGS */
+    .tag-coral {
+      background: rgba(224, 92, 58, 0.1);
+      color: var(--coral);
+    }
+
+    .tag-teal {
+      background: rgba(27, 108, 168, 0.1);
+      color: var(--teal);
+    }
+
+    .tag-navy {
+      background: rgba(13, 31, 45, 0.08);
+      color: var(--navy);
+    }
+
+    .tag-mint {
+      background: rgba(78, 205, 196, 0.12);
+      color: #1a8a83;
+    }
+
+    /* STAT ROW */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 20px 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(13, 31, 45, 0.05);
+      border-top: 3px solid var(--coral);
+    }
+
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    /* FRAMEWORK DIAGRAM */
+    .framework-diagram {
+      background: var(--navy);
+      border-radius: 12px;
+      padding: 36px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .framework-diagram::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(27, 108, 168, 0.2) 0%, transparent 70%);
+    }
+
+    .fd-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--white);
+      margin-bottom: 28px;
+      opacity: 0.8;
+    }
+
+    .fd-phases {
+      display: flex;
+      gap: 0;
+      position: relative;
+    }
+
+    .fd-phases::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(to right, #C9A44A, #C1440E, #4ECDC4, #1B6CA8);
+      opacity: 0.4;
+    }
+
+    .fd-phase {
+      flex: 1;
+      text-align: center;
+      padding: 0 8px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .fd-phase:hover {
+      opacity: 0.85;
+    }
+
+    .fd-dot {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--navy);
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .fd-phase:hover .fd-dot {
+      transform: scale(1.1);
+    }
+
+    .fd-phase-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .fd-phase-type {
+      font-size: 10px;
+      opacity: 0.45;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .fd-detail {
+      margin-top: 28px;
+      padding: 18px 22px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      display: none;
+      animation: panelIn 0.3s ease;
+    }
+
+    .fd-detail.active {
+      display: block;
+    }
+
+    .fd-detail h4 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .fd-detail p {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.7;
+    }
+
+    /* METHODOLOGY STEPS */
+    .method-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .method-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 22px 26px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .method-step:last-child {
+      border-bottom: none;
+    }
+
+    .method-step:hover {
+      background: #f6f2ec;
+    }
+
+    .method-step.open {
+      background: #EFF6FF;
+    }
+
+    .ms-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'DM Serif Display', serif;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .ms-content {
+      flex: 1;
+    }
+
+    .ms-content h4 {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .ms-content p {
+      font-size: 12.5px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .ms-expand {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .ms-expand.open {
+      max-height: 200px;
+    }
+
+    .ms-expand-inner {
+      padding: 12px 0 0 56px;
+      margin-bottom: -6px;
+    }
+
+    .ms-expand-inner p {
+      font-size: 12.5px;
+      font-weight: 300;
+      color: #2a4a6a;
+      line-height: 1.7;
+      padding: 12px 16px;
+      background: rgba(27, 108, 168, 0.06);
+      border-radius: 6px;
+      border-left: 3px solid var(--teal);
+    }
+
+    /* TIMELINE */
+    .timeline-row {
+      display: flex;
+      gap: 0;
+      margin-bottom: 32px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .tl-unit {
+      flex: 1;
+      padding: 20px 18px;
+      border-right: 1px solid var(--border);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .tl-unit:last-child {
+      border-right: none;
+    }
+
+    .tl-unit:hover {
+      background: #f4f0ea;
+    }
+
+    .tl-unit-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .tl-unit h4 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .tl-unit p {
+      font-size: 11.5px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .tl-sessions {
+      display: flex;
+      gap: 4px;
+      margin-top: 10px;
+    }
+
+    .tl-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* FINDINGS */
+    .finding-highlight {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%);
+      border-radius: 12px;
+      padding: 32px 36px;
+      color: var(--white);
+      margin-bottom: 24px;
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .fh-icon {
+      font-size: 48px;
+      flex-shrink: 0;
+    }
+
+    .fh-text h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .fh-text p {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.7;
+    }
+
+    /* IMPLICATIONS */
+    .implication-card {
+      padding: 22px 24px;
+      border-radius: 10px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      box-shadow: 0 2px 12px rgba(13, 31, 45, 0.05);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .implication-card:hover {
+      box-shadow: 0 6px 24px rgba(13, 31, 45, 0.1);
+      transform: translateX(4px);
+    }
+
+    .implication-card.coral {
+      border-left-color: var(--coral);
+    }
+
+    .implication-card.mint {
+      border-left-color: var(--mint);
+    }
+
+    .implication-card h4 {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .implication-card p {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* DIVIDER */
+    .section-gap {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 16px;
+      margin-top: 32px;
+    }
+
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
+    footer {
+      background: var(--navy);
+      padding: 22px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer p {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    footer strong {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .aera-badge {
+      background: rgba(224, 92, 58, 0.2);
+      border: 1px solid rgba(224, 92, 58, 0.3);
+      color: var(--coral);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <div class="brand-title">Visual Narratives & EFL Reading</div>
+        <div class="brand-sub">Research Dashboard · AERA 2026</div>
+      </div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" onclick="showPanel('problem')">
+          <span class="tab-num">1</span> Problem
+        </button>
+        <button class="nav-tab" onclick="showPanel('framework')">
+          <span class="tab-num">2</span> Framework
+        </button>
+        <button class="nav-tab" onclick="showPanel('methodology')">
+          <span class="tab-num">3</span> Methodology
+        </button>
+        <button class="nav-tab" onclick="showPanel('findings')">
+          <span class="tab-num">4</span> Findings
+        </button>
+        <button class="nav-tab" onclick="showPanel('implications')">
+          <span class="tab-num">5</span> Implications
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PANEL 1: PROBLEM -->
+  <div class="panel active" id="panel-problem">
+    <div class="panel-header">
+      <p class="panel-eyebrow">Panel 1 of 5 · The Problem</p>
+      <h1>Why Don't Adult EFL Learners<br><em>Want to Read in English?</em></h1>
+      <p>The lack of reading interest among Colombian adult EFL learners is a documented, multi-causal
+        challenge—spanning cognitive, affective, and motivational domains. This research begins by mapping that terrain.
+      </p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Adult EFL Learners · Bogotá</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">9</div>
+        <div class="stat-label">Workshop Sessions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Instructional Units</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Interest Phases Targeted</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Identified Barriers to English Reading</h2>
+    <div class="grid-2 section-gap">
+      <div class="card">
+        <span class="card-tag tag-coral">Cognitive Area</span>
+        <span class="card-icon">🧠</span>
+        <h3>Vocabulary & Comprehension Gaps</h3>
+        <p>Insufficient vocabulary knowledge hinders reading comprehension and makes the process frustrating (August &
+          Shanahan, 2010; Nation, 2001). Unknown words disrupt flow, reduce confidence, and discourage re-engagement.
+        </p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-coral">Affective Area</span>
+        <span class="card-icon">😰</span>
+        <h3>Reading Anxiety</h3>
+        <p>Saito et al. (1999): unfamiliar scripts, cultural material, and uncertainty about comprehension generate FL
+          reading anxiety. Students reported: "I get upset when I'm not sure whether I understand what I'm reading."</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-navy">Motivational</span>
+        <span class="card-icon">📋</span>
+        <h3>Mandatory vs. Chosen Reading</h3>
+        <p>Dörnyei & Csizér (2002): when reading is a curriculum requirement rather than a personal choice, learners
+          perceive it as unrelated to their interests. The activity does not feel enjoyable—the core motivational
+          barrier.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-navy">Contextual</span>
+        <span class="card-icon">🌍</span>
+        <h3>Limited Target Language Exposure</h3>
+        <p>EFL contexts provide minimal out-of-class English exposure (Mohamad & Philip, 2020). Without immersion,
+          reading practice is confined to the classroom—and rarely feels meaningful or pleasurable.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">What Learners Told Us (Group Interview)</h2>
+    <div class="grid-3">
+      <div class="card card-navy">
+        <span class="card-icon">💬</span>
+        <h3>"I don't consider myself an avid reader in English"</h3>
+        <p>Shared by most participants. Reading in English is associated with school obligation, not personal enjoyment.
+        </p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-teal">Barrier</span>
+        <h3>Unknown Vocabulary</h3>
+        <p>The most frequently cited barrier. Encountering unknown words creates anxiety and breaks immersion—turning a
+          potentially enjoyable activity into a taxing one.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-mint">Awareness</span>
+        <h3>They Know Reading Matters</h3>
+        <p>Learners recognized the importance of English reading for career and personal goals—demonstrating utility
+          value (Conradi et al., 2014). The gap is in the enjoyment dimension.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 2: FRAMEWORK -->
+  <div class="panel" id="panel-framework">
+    <div class="panel-header">
+      <p class="panel-eyebrow">Panel 2 of 5 · Theoretical Framework</p>
+      <h1>The <em>Four-Phase Model</em> of Interest Development</h1>
+      <p>Hidi & Renninger (2006) proposed that interest develops through four qualitatively distinct phases—from
+        environmentally triggered situational interest to deeply internalized individual interest. Click each phase
+        below.</p>
+    </div>
+
+    <div class="framework-diagram">
+      <p class="fd-title">Hidi & Renninger (2006) — Click a phase to explore</p>
+      <div class="fd-phases">
+        <div class="fd-phase" onclick="showPhaseDetail(1)">
+          <div class="fd-dot" style="background:#C9A44A;">I</div>
+          <p class="fd-phase-label" style="color:#C9A44A;">Triggered Situational Interest</p>
+          <p class="fd-phase-type" style="color:rgba(255,255,255,0.35);">Situational</p>
+        </div>
+        <div class="fd-phase" onclick="showPhaseDetail(2)">
+          <div class="fd-dot" style="background:#C1440E;">II</div>
+          <p class="fd-phase-label" style="color:#E8856A;">Maintained Situational Interest</p>
+          <p class="fd-phase-type" style="color:rgba(255,255,255,0.35);">Situational</p>
+        </div>
+        <div class="fd-phase" onclick="showPhaseDetail(3)">
+          <div class="fd-dot" style="background:#4ECDC4;">III</div>
+          <p class="fd-phase-label" style="color:#4ECDC4;">Emerging Individual Interest</p>
+          <p class="fd-phase-type" style="color:rgba(255,255,255,0.35);">Individual</p>
+        </div>
+        <div class="fd-phase" onclick="showPhaseDetail(4)">
+          <div class="fd-dot" style="background:#1B6CA8;">IV</div>
+          <p class="fd-phase-label" style="color:#6BAED6;">Well-Developed Individual Interest</p>
+          <p class="fd-phase-type" style="color:rgba(255,255,255,0.35);">Individual</p>
+        </div>
+      </div>
+      <div class="fd-detail" id="fd1">
+        <h4>Phase I — Triggered Situational Interest</h4>
+        <p>Short-term change in affect and cognition triggered by environmental features. In this study: paintings,
+          novel activities, low-stakes participation. Characterized by attention, curiosity, and positive affect.
+          Fragile—disappears without support. <em>This study: Unit 1 (Sessions 1–3)</em></p>
+      </div>
+      <div class="fd-detail" id="fd2">
+        <h4>Phase II — Maintained Situational Interest</h4>
+        <p>Sustained engagement facilitated by meaningful tasks and personal relevance. Goes beyond novelty—requires
+          that the activity connects to the learner's values or experiences. <em>This study: Unit 2 (Sessions 4–6) —
+            Illustrated books with cultural resonance.</em></p>
+      </div>
+      <div class="fd-detail" id="fd3">
+        <h4>Phase III — Emerging Individual Interest</h4>
+        <p>A beginning, relatively stable predisposition to reengage with English reading over time. Stored positive
+          affect and knowledge. In this study: one learner bringing a book from home unprompted. <em>This study: Unit 3
+            (Sessions 7–9) — self-selected books.</em></p>
+      </div>
+      <div class="fd-detail" id="fd4">
+        <h4>Phase IV — Well-Developed Individual Interest</h4>
+        <p>Deep, stable, self-regulated engagement with English reading. Learner seeks out reading independently.
+          <em>This study: not conclusively reached within 9 sessions</em>. Requires longitudinal intervention and
+          follow-up assessment.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Supporting Theoretical Pillars</h2>
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-tag tag-coral">Reading Theory</span>
+        <h3>Constructivist Perspectives on Reading</h3>
+        <p>Reading as dialogue (Bakhtin), world experience (Freire), and fusion of horizons (Ricoeur). Not decoding—but
+          meaning-making in community, shaped by the reader's history.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-teal">Interest Theory</span>
+        <h3>Situational vs. Individual Interest</h3>
+        <p>Conradi et al. (2014): interest as a positive orientation toward reading a topic. Situational = momentary,
+          context-driven. Individual = stable, intrinsic. Visual narratives target the situational entry point.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-mint">Visual Literacy</span>
+        <h3>Visual Narratives as Text</h3>
+        <p>Kress & Van Leeuwen (2001): images are meaning-bearing texts. Paintings and illustrations are read, not
+          merely seen. Pre-reading a painting activates schema, vocabulary, and emotional readiness.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 3: METHODOLOGY -->
+  <div class="panel" id="panel-methodology">
+    <div class="panel-header">
+      <p class="panel-eyebrow">Panel 3 of 5 · Methodology</p>
+      <h1>How the Study Was <em>Designed & Conducted</em></h1>
+      <p>A qualitative pedagogical proposal following Jolly & Bolitho's (2011) material design framework—iterative,
+        reflective, and learner-centered across four stages.</p>
+    </div>
+
+    <div class="timeline-row">
+      <div class="tl-unit" style="background:#FFF8EE;">
+        <p class="tl-unit-label" style="color:#C9A44A;">Unit 1</p>
+        <h4>Paintings</h4>
+        <p>Colombian art. Image-only entry. Oral storytelling.</p>
+        <div class="tl-sessions">
+          <div class="tl-dot" style="background:#C9A44A;"></div>
+          <div class="tl-dot" style="background:#C9A44A;"></div>
+          <div class="tl-dot" style="background:#C9A44A;"></div>
+        </div>
+      </div>
+      <div class="tl-unit" style="background:#FFF3EE;">
+        <p class="tl-unit-label" style="color:#C1440E;">Unit 2</p>
+        <h4>Illustrated Books</h4>
+        <p>Fables + picture books. Shared reading. Story creation.</p>
+        <div class="tl-sessions">
+          <div class="tl-dot" style="background:#C1440E;"></div>
+          <div class="tl-dot" style="background:#C1440E;"></div>
+          <div class="tl-dot" style="background:#C1440E;"></div>
+        </div>
+      </div>
+      <div class="tl-unit" style="background:#EEF8FF;">
+        <p class="tl-unit-label" style="color:#1B6CA8;">Unit 3</p>
+        <h4>English Picture Books</h4>
+        <p>Library visit. Self-selection. Independent reading.</p>
+        <div class="tl-sessions">
+          <div class="tl-dot" style="background:#1B6CA8;"></div>
+          <div class="tl-dot" style="background:#1B6CA8;"></div>
+          <div class="tl-dot" style="background:#1B6CA8;"></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Jolly & Bolitho (2011) Design Stages — Click to Expand</h2>
+    <div class="method-steps">
+      <div class="method-step" onclick="toggleStep(this)">
+        <div class="ms-num">1</div>
+        <div class="ms-content">
+          <h4>Identification</h4>
+          <p>Diagnosing the learning need: Why don't adult EFL learners want to read in English?</p>
+        </div>
+      </div>
+      <div class="ms-expand">
+        <div class="ms-expand-inner">
+          <p>A group interview with six participants revealed the core barriers: vocabulary anxiety, absence of
+            enjoyment value, and the perception of English reading as obligatory rather than pleasurable. Project Zero's
+            thinking dispositions (Harvard GSE) provided the initial curiosity-based framework for addressing the
+            problem.</p>
+        </div>
+      </div>
+
+      <div class="method-step" onclick="toggleStep(this)">
+        <div class="ms-num">2</div>
+        <div class="ms-content">
+          <h4>Exploration</h4>
+          <p>Literature review on reading motivation, visual narratives, and interest theories.</p>
+        </div>
+      </div>
+      <div class="ms-expand">
+        <div class="ms-expand-inner">
+          <p>Reviewed Colombian studies (Basallo, 2016; Ladino, 2022) and international work (Dörnyei & Csizér, 2002;
+            Guthrie et al., 2012; Saito et al., 1999). Identified Hidi & Renninger's (2006) model and Conradi et al.'s
+            (2014) reading motivation framework as the theoretical anchors. Visual narrative research (Smilan, 2017;
+            Renish, 2016) provided pedagogical evidence.</p>
+        </div>
+      </div>
+
+      <div class="method-step" onclick="toggleStep(this)">
+        <div class="ms-num">3</div>
+        <div class="ms-content">
+          <h4>Contextual Realization</h4>
+          <p>Translating theory into materials appropriate for this specific context and population.</p>
+        </div>
+      </div>
+      <div class="ms-expand">
+        <div class="ms-expand-inner">
+          <p>Selected Colombian paintings by Quiñones (2016) and Marín (2011) for cultural resonance. Chose illustrated
+            fables with bilingual cultural overlap (The Ant and the Grasshopper). Curated English picture books at
+            appropriate proficiency levels (The Cat in the Hat; Because I Had a Teacher; Little Beauty). Each material
+            choice mapped to a phase of the interest development model.</p>
+        </div>
+      </div>
+
+      <div class="method-step" onclick="toggleStep(this)">
+        <div class="ms-num">4</div>
+        <div class="ms-content">
+          <h4>Pedagogical Implementation</h4>
+          <p>Nine workshop sessions across three units—image-first, collaborative, and reflective throughout.</p>
+        </div>
+      </div>
+      <div class="ms-expand">
+        <div class="ms-expand-inner">
+          <p>Unit 1 (paintings): triggered situational interest through novelty and visual art. Unit 2 (illustrated
+            books): maintained interest via personally meaningful collaborative reading. Unit 3 (picture books + library
+            visit): promoted emerging individual interest through self-selection and reader agency. Teacher researcher
+            as co-participant, not authority.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="card-tag tag-navy">Data Collection</span>
+        <h3>Group Interview + Observation</h3>
+        <p>Pre-intervention group interview mapped learner needs and reading motivations. Nine workshop sessions
+          observed and documented for interest indicators aligned to the Four-Phase Model. Teacher researcher reflective
+          journal maintained throughout.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-teal">Participants</span>
+        <h3>6 Colombian Adult EFL Learners</h3>
+        <p>Mixed English proficiency (A2–B1). All enrolled at Centro Colombo Americano, Bogotá. Voluntary participation.
+          Heterogeneous occupational backgrounds. All adults learning English for personal and professional development.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 4: FINDINGS -->
+  <div class="panel" id="panel-findings">
+    <div class="panel-header">
+      <p class="panel-eyebrow">Panel 4 of 5 · Findings</p>
+      <h1>What Happened When <em>Images Came First</em></h1>
+      <p>The outcomes of nine workshops tell a story of real but bounded change—increased comfort, one striking
+        individual trajectory, and honest acknowledgment of what nine sessions cannot prove.</p>
+    </div>
+
+    <div class="finding-highlight">
+      <div class="fh-icon">🌟</div>
+      <div class="fh-text">
+        <h3>The Headline: Comfort and Confidence Increased</h3>
+        <p>All six participants reported feeling more comfortable and confident approaching English texts by the end of
+          the workshop series. The visual scaffold—beginning with paintings, moving through illustrated books—reduced
+          affective barriers and changed the felt experience of reading in English.</p>
+      </div>
+    </div>
+
+    <div class="grid-3 section-gap">
+      <div class="card">
+        <span class="card-tag tag-mint">Student Perspective · Positive</span>
+        <h3>Reading Felt More Enjoyable</h3>
+        <p>Participants noted a qualitative shift in how they experienced English reading—from obligatory to
+          pleasurable. The image-first approach made initial engagement feel lower-stakes and more inviting.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-mint">Student Perspective · Positive</span>
+        <h3>Vocabulary Barrier Felt Smaller</h3>
+        <p>The visual context provided semantic scaffolding—learners could infer word meaning from illustrations,
+          reducing the paralysis caused by unknown vocabulary.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-teal">Teacher Perspective · Positive</span>
+        <h3>Image-First Is Pedagogically Viable</h3>
+        <p>The teacher-researcher confirmed that leading with visual narratives consistently opened productive dialogue,
+          lowered resistance, and created space for learners to engage with English text without anxiety.</p>
+      </div>
+    </div>
+
+    <div class="finding-highlight" style="background:linear-gradient(135deg,#1a3a20,#2a5c2e);">
+      <div class="fh-icon">📚</div>
+      <div class="fh-text">
+        <h3>One Learner's Transformation</h3>
+        <p>One participant showed a qualitatively different trajectory across the nine sessions: she began initiating
+          reading conversations unprompted, brought her own English book from home to share with the group, and showed
+          sustained engagement beyond what the workshops required—signaling movement into Phase 3 (Emerging Individual
+          Interest).</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="card-tag tag-coral">Challenge · Student</span>
+        <h3>Vocabulary Barriers Persist</h3>
+        <p>Despite the scaffolding effect of visual narratives, unknown vocabulary remained the most consistently cited
+          challenge across all participants. Visual context helps but does not replace explicit vocabulary instruction.
+          Future designs should integrate systematic vocabulary work alongside the visual scaffolding.</p>
+      </div>
+      <div class="card card-coral">
+        <span class="card-tag" style="background:rgba(255,255,255,0.2); color:white;">Critical Finding</span>
+        <h3>Interest Increase: Inconclusive</h3>
+        <p>No conclusive evidence emerged for a measurable, sustained increase in reading interest across all six
+          learners. Nine sessions can trigger and begin to maintain situational interest—but reaching Phase 3–4
+          individual interest requires longer, more sustained intervention and rigorous longitudinal assessment.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 5: IMPLICATIONS -->
+  <div class="panel" id="panel-implications">
+    <div class="panel-header">
+      <p class="panel-eyebrow">Panel 5 of 5 · Implications & Recommendations</p>
+      <h1>What This Means for <em>EFL Pedagogy & Research</em></h1>
+      <p>From the classroom to the conference room: what practitioners should do, what researchers should study next,
+        and what the model tells us about designing for interest.</p>
+    </div>
+
+    <h2 class="section-title">For Practitioners</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px;">
+      <div class="implication-card">
+        <h4>Start with Images, Not Words</h4>
+        <p>The image-first approach is replicable with minimal resources. Any painting, illustration, or photograph can
+          serve as the entry point—especially materials with cultural resonance for the specific learner population.</p>
+      </div>
+      <div class="implication-card">
+        <h4>Sequence the Visual Scaffold</h4>
+        <p>The three-unit progression (painting → illustrated book → text with images → text) represents a viable
+          gradient for reducing visual scaffolding over time as learner confidence grows.</p>
+      </div>
+      <div class="implication-card coral">
+        <h4>Prioritize Reader Agency</h4>
+        <p>The library visit and self-selection activity in Unit 3 produced the most marked individual engagement.
+          Allowing adult learners to choose their own reading materials is not a luxury—it is a pedagogical necessity
+          for moving toward individual interest.</p>
+      </div>
+      <div class="implication-card coral">
+        <h4>Address Vocabulary Explicitly</h4>
+        <p>Visual scaffolding reduces but does not eliminate vocabulary barriers. A complementary, low-stakes vocabulary
+          strategy (contextual guessing, illustrated glossaries) should be integrated from the start.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">For Researchers</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px;">
+      <div class="implication-card mint">
+        <h4>Longitudinal Follow-Up Needed</h4>
+        <p>To assess Phase 3–4 interest development, interventions must extend beyond 9 sessions. Future studies should
+          track reading behavior and motivation over a full academic year.</p>
+      </div>
+      <div class="implication-card mint">
+        <h4>Mixed-Methods Assessment</h4>
+        <p>Interest is difficult to operationalize from observation alone. Future research should incorporate validated
+          interest scales (e.g., Hidi & Renninger's instruments) alongside qualitative observation.</p>
+      </div>
+      <div class="implication-card mint">
+        <h4>Scale Across Contexts</h4>
+        <p>This proposal was developed in one institution with six learners. Replication in different EFL
+          contexts—different cultures, proficiency levels, institutional settings—is needed to assess generalizability.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Theoretical Contribution</h2>
+    <div class="grid-2">
+      <div class="card card-navy">
+        <span class="card-icon">🔗</span>
+        <h3>Visual Literacy as Interest Trigger</h3>
+        <p>This study operationalizes Hidi & Renninger's Phase 1 (Triggered Situational Interest) through visual
+          narrative pedagogy—providing a concrete, replicable model for how environmental stimuli can be designed to
+          trigger interest in foreign language reading.</p>
+      </div>
+      <div class="card card-teal">
+        <span class="card-icon">📐</span>
+        <h3>Jolly & Bolitho Meets Interest Theory</h3>
+        <p>The pairing of Jolly & Bolitho's material design framework with the Four-Phase Model offers a theoretically
+          grounded and practically actionable approach to EFL pedagogical proposal design—a contribution to the
+          Colombian and Latin American EFL literature.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Aura Caterine Quilismal Prieto</strong> · Master in Education · Universidad Nacional de Colombia,
+      2024<br>Instituto de Investigación en Educación · Director: Prof. Javier Reyes Rincon</p>
+    <span class="aera-badge">AERA 2026</span>
+  </footer>
+
+  <script>
+    function showPanel(id) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      const tabs = document.querySelectorAll('.nav-tab');
+      const order = ['problem', 'framework', 'methodology', 'findings', 'implications'];
+      tabs[order.indexOf(id)].classList.add('active');
+    }
+
+    function showPhaseDetail(n) {
+      document.querySelectorAll('.fd-detail').forEach(d => d.classList.remove('active'));
+      document.getElementById('fd' + n).classList.add('active');
+    }
+
+    function toggleStep(el) {
+      const expand = el.nextElementSibling;
+      const isOpen = expand.classList.contains('open');
+      document.querySelectorAll('.ms-expand').forEach(e => e.classList.remove('open'));
+      document.querySelectorAll('.method-step').forEach(s => s.classList.remove('open'));
+      if (!isOpen) {
+        expand.classList.add('open');
+        el.classList.add('open');
+      }
+    }
+  </script>
+</body>
+
+</html>

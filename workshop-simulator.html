@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop Experience · Visual Narrative in EFL Reading</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Jost:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0d0b;
+      --surface: #1a1714;
+      --card: #221f1b;
+      --border: rgba(255, 255, 255, 0.07);
+      --gold: #C9A44A;
+      --gold-light: #E8C97A;
+      --cream: #F5EDD8;
+      --muted: rgba(245, 237, 216, 0.45);
+      --u1: #8B6914;
+      --u2: #5C3D2E;
+      --u3: #2E4057;
+      --accent-u1: #C9A44A;
+      --accent-u2: #C1440E;
+      --accent-u3: #4A90D9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'Jost', sans-serif;
+      color: var(--cream);
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 50%, rgba(201, 164, 74, 0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(193, 68, 14, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 80% 20%, rgba(74, 144, 217, 0.05) 0%, transparent 60%);
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s ease forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 7vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--cream);
+      max-width: 820px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.35s ease forwards;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 52px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s ease forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.65s ease forwards;
+    }
+
+    .cta-btn {
+      padding: 14px 32px;
+      border-radius: 2px;
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .cta-primary {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    .cta-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .cta-secondary {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .cta-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 1s 1.2s ease forwards;
+    }
+
+    .scroll-hint span {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .scroll-arrow {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* CONTEXT BAR */
+    .context-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 40px;
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .ctx-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ctx-label {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .ctx-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--cream);
+    }
+
+    /* UNIT PROGRESSION */
+    .unit-progress {
+      max-width: 960px;
+      margin: 70px auto 0;
+      padding: 0 32px;
+    }
+
+    .unit-progress-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .unit-tabs {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 48px;
+    }
+
+    .unit-tab {
+      flex: 1;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: none;
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: all 0.25s ease;
+      border-right: 1px solid var(--border);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .unit-tab:last-child {
+      border-right: none;
+    }
+
+    .unit-tab.active {
+      background: var(--card);
+      color: var(--cream);
+    }
+
+    .unit-tab .tab-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 1;
+    }
+
+    .unit-tab.u1.active {
+      border-bottom: 2px solid var(--accent-u1);
+    }
+
+    .unit-tab.u2.active {
+      border-bottom: 2px solid var(--accent-u2);
+    }
+
+    .unit-tab.u3.active {
+      border-bottom: 2px solid var(--accent-u3);
+    }
+
+    .unit-tab.u1.active .tab-num {
+      color: var(--accent-u1);
+    }
+
+    .unit-tab.u2.active .tab-num {
+      color: var(--accent-u2);
+    }
+
+    .unit-tab.u3.active .tab-num {
+      color: var(--accent-u3);
+    }
+
+    /* UNIT PANELS */
+    .unit-panel {
+      display: none;
+    }
+
+    .unit-panel.active {
+      display: block;
+    }
+
+    .workshop-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    @media(max-width: 720px) {
+      .workshop-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* EXPERIENCE CARD */
+    .experience-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .exp-card-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .exp-card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .exp-card-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--cream);
+    }
+
+    .exp-card-header p {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .exp-card-body {
+      padding: 22px 24px;
+    }
+
+    /* REVEAL INTERACTION */
+    .reveal-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .reveal-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .reveal-content {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--cream);
+      font-style: italic;
+    }
+
+    .reveal-hidden {
+      filter: blur(8px);
+      user-select: none;
+      transition: filter 0.6s ease;
+      position: relative;
+    }
+
+    .reveal-hidden.revealed {
+      filter: blur(0);
+    }
+
+    .reveal-btn {
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      color: var(--muted);
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-bottom: 16px;
+    }
+
+    .reveal-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .reveal-btn.revealed {
+      background: rgba(201, 164, 74, 0.08);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .mini-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    /* THEORY SIDEBAR */
+    .theory-sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .theory-sidebar h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .theory-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .theory-item:last-child {
+      border-bottom: none;
+    }
+
+    .theory-item-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .theory-item p {
+      font-size: 12.5px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ACTIVITY SEQUENCE */
+    .activity-seq {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      grid-column: 1 / -1;
+    }
+
+    .activity-seq h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .step {
+      padding: 14px 16px;
+      background: var(--surface);
+      border-radius: 6px;
+      border-left: 3px solid var(--gold);
+      position: relative;
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: rgba(201, 164, 74, 0.2);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .step h5 {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .step p {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* OUTCOMES BAR */
+    .outcomes-section {
+      max-width: 960px;
+      margin: 60px auto;
+      padding: 0 32px;
+    }
+
+    .outcomes-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .outcomes-section>p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--muted);
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .outcome-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .outcome-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .outcome-card:hover {
+      border-color: rgba(201, 164, 74, 0.3);
+    }
+
+    .outcome-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+    }
+
+    .outcome-card.positive::before {
+      background: var(--accent-u3);
+    }
+
+    .outcome-card.nuanced::before {
+      background: var(--gold);
+    }
+
+    .outcome-card.future::before {
+      background: var(--accent-u2);
+    }
+
+    .oc-tag {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .outcome-card.positive .oc-tag {
+      color: var(--accent-u3);
+    }
+
+    .outcome-card.nuanced .oc-tag {
+      color: var(--gold);
+    }
+
+    .outcome-card.future .oc-tag {
+      color: var(--accent-u2);
+    }
+
+    .outcome-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .outcome-card p {
+      font-size: 12.5px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 24px 32px;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 11px;
+      color: rgba(245, 237, 216, 0.25);
+      letter-spacing: 0.5px;
+    }
+
+    footer strong {
+      color: rgba(245, 237, 216, 0.4);
+    }
+
+    /* Colors per unit */
+    .u1-accent {
+      color: var(--accent-u1);
+    }
+
+    .u2-accent {
+      color: var(--accent-u2);
+    }
+
+    .u3-accent {
+      color: var(--accent-u3);
+    }
+
+    .u1-bg {
+      background: rgba(201, 164, 74, 0.12);
+    }
+
+    .u2-bg {
+      background: rgba(193, 68, 14, 0.12);
+    }
+
+    .u3-bg {
+      background: rgba(74, 144, 217, 0.12);
+    }
+
+    .u1-border {
+      border-left-color: var(--accent-u1);
+    }
+
+    .u2-border {
+      border-left-color: var(--accent-u2);
+    }
+
+    .u3-border {
+      border-left-color: var(--accent-u3);
+    }
+
+    .tag-u1 {
+      background: rgba(201, 164, 74, 0.15);
+      color: var(--accent-u1);
+    }
+
+    .tag-u2 {
+      background: rgba(193, 68, 14, 0.15);
+      color: var(--accent-u2);
+    }
+
+    .tag-u3 {
+      background: rgba(74, 144, 217, 0.15);
+      color: var(--accent-u3);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <p class="hero-eyebrow">Simulated Workshop Experience · AERA 2026</p>
+    <h1>Reading Through <em>Images</em>:<br>A Pedagogical Journey</h1>
+    <p class="hero-desc">Step inside the classroom. Experience how six Colombian adult EFL learners moved from paintings
+      to illustrated books to English texts—through a visual narrative scaffold designed to spark reading interest.</p>
+    <div class="hero-cta">
+      <a href="#units" class="cta-btn cta-primary">Enter the Workshop</a>
+      <a href="#outcomes" class="cta-btn cta-secondary">Jump to Outcomes</a>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- CONTEXT -->
+  <div class="context-bar">
+    <div class="ctx-item">
+      <span class="ctx-label">Setting</span>
+      <span class="ctx-value">Centro Colombo Americano, Bogotá</span>
+    </div>
+    <div class="ctx-item">
+      <span class="ctx-label">Learners</span>
+      <span class="ctx-value">6 Colombian Adults · Mixed Proficiency</span>
+    </div>
+    <div class="ctx-item">
+      <span class="ctx-label">Design</span>
+      <span class="ctx-value">Jolly & Bolitho (2011) Framework</span>
+    </div>
+    <div class="ctx-item">
+      <span class="ctx-label">Sessions</span>
+      <span class="ctx-value">9 Workshops · 3 Units</span>
+    </div>
+    <div class="ctx-item">
+      <span class="ctx-label">Theory</span>
+      <span class="ctx-value">Hidi & Renninger Four-Phase Model</span>
+    </div>
+  </div>
+
+  <!-- UNITS -->
+  <section class="unit-progress" id="units">
+    <p class="unit-progress-label">Workshop Units — Click to Explore Each</p>
+    <div class="unit-tabs">
+      <button class="unit-tab u1 active" onclick="showUnit(1)">
+        <span class="tab-num">I</span>
+        Paintings
+      </button>
+      <button class="unit-tab u2" onclick="showUnit(2)">
+        <span class="tab-num">II</span>
+        Illustrated Books
+      </button>
+      <button class="unit-tab u3" onclick="showUnit(3)">
+        <span class="tab-num">III</span>
+        English Picture Books
+      </button>
+    </div>
+
+    <!-- UNIT 1 -->
+    <div class="unit-panel active" id="unit-1">
+      <div class="workshop-layout">
+
+        <div class="experience-card">
+          <div class="exp-card-header">
+            <div class="exp-card-icon u1-bg">🎨</div>
+            <div>
+              <h3>Try the Workshop</h3>
+              <p>Experience the image-first approach</p>
+            </div>
+          </div>
+          <div class="exp-card-body">
+            <span class="mini-tag tag-u1">Unit 1 · Sessions 1–3 · Paintings</span>
+            <div class="reveal-block">
+              <p class="reveal-label u1-accent">Step 1 — Look at the painting</p>
+              <p class="reveal-content">A Colombian landscape painting fills the room. Vibrant colors, familiar shapes,
+                a world both known and unfamiliar. No words. No English text. Just the image.<br><br><em>What story does
+                  this painting tell you?</em></p>
+            </div>
+            <button class="reveal-btn" id="revbtn1" onclick="revealText('rev1','revbtn1')">✦ Reveal the learner
+              activity</button>
+            <div class="reveal-block reveal-hidden" id="rev1">
+              <p class="reveal-label u1-accent">Step 2 — Build a story</p>
+              <p class="reveal-content">Learners describe what they see in English—speaking freely, no correction. They
+                sketch their own English learning journey. Then they share: Where did you start? Who was your teacher?
+                What was hard?<br><br>The painting becomes a mirror for their own story.</p>
+            </div>
+            <div
+              style="margin-top:16px; padding:14px; background:rgba(201,164,74,0.07); border-radius:6px; border-left:3px solid var(--accent-u1);">
+              <p style="font-size:12px; font-weight:300; color:var(--muted); line-height:1.7;">
+                <span style="color:var(--accent-u1); font-weight:500;">Why this works:</span> Encountering an image
+                before text bypasses vocabulary anxiety. Learners have something to say before they need to
+                read—triggering situational interest through novelty and personal resonance.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="theory-sidebar">
+          <h4>Theoretical Frame · Unit 1</h4>
+          <div class="theory-item">
+            <p class="theory-item-label u1-accent">Interest Phase Targeted</p>
+            <p>Triggered Situational Interest — a short-term environmental spark, initiated by the unexpected use of
+              visual art in an EFL classroom.</p>
+          </div>
+          <div class="theory-item">
+            <p class="theory-item-label u1-accent">Reading Approach</p>
+            <p>Visual literacy as pre-reading: "reading" a painting as a text, building schema and affective readiness
+              before encountering words.</p>
+          </div>
+          <div class="theory-item">
+            <p class="theory-item-label u1-accent">Constructivist Anchor</p>
+            <p>Freirean "reading the world" — learners bring their own cultural knowledge to bear, making the activity
+              personally meaningful from the start.</p>
+          </div>
+          <div class="theory-item">
+            <p class="theory-item-label u1-accent">Materials</p>
+            <p>Painting 2 (Quiñones, 2016) · Painting 5 (Marín, 2011) · Student-created sketches of their English
+              language learning journeys</p>
+          </div>
+        </div>
+
+        <div class="activity-seq">
+          <h4>Session Sequence — Unit 1 (3 Sessions)</h4>
+          <div class="steps">
+            <div class="step u1-border">
+              <div class="step-num">01</div>
+              <h5>Observation</h5>
+              <p>Viewing the painting silently. Initial emotional response noted.</p>
+            </div>
+            <div class="step u1-border">
+              <div class="step-num">02</div>
+              <h5>Verbal Sharing</h5>
+              <p>"What do you see?" Discussion in English without correction pressure.</p>
+            </div>
+            <div class="step u1-border">
+              <div class="step-num">03</div>
+              <h5>Personal Sketch</h5>
+              <p>Learners draw their own EFL journey. Share with the group.</p>
+            </div>
+            <div class="step u1-border">
+              <div class="step-num">04</div>
+              <h5>Story Building</h5>
+              <p>Oral narratives constructed from images. Teacher models think-aloud.</p>
+            </div>
+            <div class="step u1-border">
+              <div class="step-num">05</div>
+              <h5>Group Dialogue</h5>
+              <p>Bakhtin's dialogic space: multiple voices, multiple readings of the same image.</p>
+            </div>
+            <div class="step u1-border">
+              <div class="step-num">06</div>
+              <h5>Reflection</h5>
+              <p>What surprised you? What was easier than expected? Written exit notes.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- UNIT 2 -->
+    <div class="unit-panel" id="unit-2">
+      <div class="workshop-layout">
+
+        <div class="experience-card">
+          <div class="exp-card-header">
+            <div class="exp-card-icon u2-bg">📖</div>
+            <div>
+              <h3>Try the Workshop</h3>
+              <p>The bridge from image to illustrated text</p>
+            </div>
+          </div>
+          <div class="exp-card-body">
+            <span class="mini-tag tag-u2">Unit 2 · Sessions 4–6 · Illustrated Books</span>
+            <div class="reveal-block">
+              <p class="reveal-label u2-accent">Step 1 — The illustration first</p>
+              <p class="reveal-content">The Ant and the Grasshopper. Before reading a single word, learners study the
+                illustrations. Who are these characters? What is happening? What do you predict?<br><br><em>Let the
+                  images do the talking.</em></p>
+            </div>
+            <button class="reveal-btn" id="revbtn2" onclick="revealText('rev2','revbtn2')">✦ Reveal the reading
+              activity</button>
+            <div class="reveal-block reveal-hidden" id="rev2">
+              <p class="reveal-label u2-accent">Step 2 — Reading together</p>
+              <p class="reveal-content">The teacher reads aloud. Learners follow the images. Unknown words are clarified
+                through the picture context. Then learners take turns reading. The story becomes a shared experience—not
+                a test.<br><br>Oswaldo the Snail: learners create their own ending from the final illustration.</p>
+            </div>
+            <div
+              style="margin-top:16px; padding:14px; background:rgba(193,68,14,0.07); border-radius:6px; border-left:3px solid var(--accent-u2);">
+              <p style="font-size:12px; font-weight:300; color:var(--muted); line-height:1.7;">
+                <span style="color:var(--accent-u2); font-weight:500;">Why this works:</span> Illustrated books maintain
+                the visual scaffold while introducing sustained English text. Vocabulary is contextualized by
+                illustration. The familiar fable structure (ant/grasshopper) activates prior knowledge across cultures.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="theory-sidebar">
+          <h4>Theoretical Frame · Unit 2</h4>
+          <div class="theory-item">
+            <p class="theory-item-label u2-accent">Interest Phase Targeted</p>
+            <p>Maintained Situational Interest — sustaining attention through personally meaningful tasks: collaborative
+              story completion, cultural fables, identity-adjacent narratives.</p>
+          </div>
+          <div class="theory-item">
+            <p class="theory-item-label u2-accent">Reading Approach</p>
+            <p>Interactive reading model: learners bring prior knowledge (fable familiarity, cultural schema) to mediate
+              text comprehension alongside visual cues.</p>
+          </div>
+          <div class="theory-item">
+            <p class="theory-item-label u2-accent">Constructivist Anchor</p>
+            <p>Ricoeurian fusion of horizons — the learner's story and the author's story meet in the illustrated text,
+              creating shared meaning through interpretation.</p>
+          </div>
+          <div class="theory-item">
+            <p class="theory-item-label u2-accent">Materials</p>
+            <p>The Ant and the Grasshopper (Gamos, 2003) · Oswaldo the Snail (Candi & Jalil, 2004) · Student story board
+              drawings</p>
+          </div>
+        </div>
+
+        <div class="activity-seq">
+          <h4>Session Sequence — Unit 2 (3 Sessions)</h4>
+          <div class="steps">
+            <div class="step u2-border">
+              <div class="step-num">01</div>
+              <h5>Illustration Preview</h5>
+              <p>Scan illustrations before text. Predict characters, setting, conflict.</p>
+            </div>
+            <div class="step u2-border">
+              <div class="step-num">02</div>
+              <h5>Read-Aloud</h5>
+              <p>Teacher reads. Learners track illustrations. Pausing for questions.</p>
+            </div>
+            <div class="step u2-border">
+              <div class="step-num">03</div>
+              <h5>Shared Reading</h5>
+              <p>Learners take turns reading sections aloud in small groups.</p>
+            </div>
+            <div class="step u2-border">
+              <div class="step-num">04</div>
+              <h5>Story Extension</h5>
+              <p>What happens next? Learners draw and narrate alternative endings.</p>
+            </div>
+            <div class="step u2-border">
+              <div class="step-num">05</div>
+              <h5>Cultural Bridge</h5>
+              <p>Discussion: Do you know this story in Spanish? How is it different?</p>
+            </div>
+            <div class="step u2-border">
+              <div class="step-num">06</div>
+              <h5>Emotional Check</h5>
+              <p>Learners rate their reading confidence on a simple visual scale.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- UNIT 3 -->
+    <div class="unit-panel" id="unit-3">
+      <div class="workshop-layout">
+
+        <div class="experience-card">
+          <div class="exp-card-header">
+            <div class="exp-card-icon u3-bg">🏛️</div>
+            <div>
+              <h3>Try the Workshop</h3>
+              <p>Toward independent reading choices</p>
+            </div>
+          </div>
+          <div class="exp-card-body">
+            <span class="mini-tag tag-u3">Unit 3 · Sessions 7–9 · English Picture Books</span>
+            <div class="reveal-block">
+              <p class="reveal-label u3-accent">Step 1 — The library visit</p>
+              <p class="reveal-content">Learners walk into the library. No assigned book. The task: find one English
+                book that speaks to you. Browse the covers. Read the back. Choose.<br><br><em>This is your reading. Your
+                  choice.</em></p>
+            </div>
+            <button class="reveal-btn" id="revbtn3" onclick="revealText('rev3','revbtn3')">✦ Reveal the sharing
+              activity</button>
+            <div class="reveal-block reveal-hidden" id="rev3">
+              <p class="reveal-label u3-accent">Step 2 — Sharing your book</p>
+              <p class="reveal-content">Each learner introduces their chosen book to the group. The Cat in the Hat.
+                Because I Had a Teacher. Stray Dog. Little Beauty.<br><br>One learner brought her own book from
+                home—unassigned, unsolicited. She shared it with the group. A turning point.</p>
+            </div>
+            <div
+              style="margin-top:16px; padding:14px; background:rgba(74,144,217,0.07); border-radius:6px; border-left:3px solid var(--accent-u3);">
+              <p style="font-size:12px; font-weight:300; color:var(--muted); line-height:1.7;">
+                <span style="color:var(--accent-u3); font-weight:500;">Why this works:</span> Self-selection is a
+                powerful motivator (Basallo, 2016). When learners choose their reading material, they invest in it. The
+                library visit transforms reading from obligation into exploration—a key shift toward emerging individual
+                interest.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="theory-sidebar">
+          <h4>Theoretical Frame · Unit 3</h4>
+          <div class="theory-item">
+            <p class="theory-item-label u3-accent">Interest Phase Targeted</p>
+            <p>Emerging Individual Interest — a beginning predisposition to reengage independently. Signaled by
+              self-selection, bringing books from home, and initiating reading discussions.</p>
+          </div>
+          <div class="theory-item">
+            <p class="theory-item-label u3-accent">Reading Approach</p>
+            <p>Reader agency and self-selection as intrinsic motivation scaffold. Reading for pleasure as an explicit,
+              legitimate goal—not merely for comprehension assessment.</p>
+          </div>
+          <div class="theory-item">
+            <p class="theory-item-label u3-accent">Constructivist Anchor</p>
+            <p>Bakhtinian dialogue: different voices in the room, each reader bringing a unique interpretation of their
+              chosen text to a shared conversation.</p>
+          </div>
+          <div class="theory-item">
+            <p class="theory-item-label u3-accent">Materials</p>
+            <p>The Cat in the Hat (Dr. Seuss) · Because I Had a Teacher (Yamada, 2017) · Stray Dog (Simont, 2000) ·
+              Little Beauty (Browne, 2009) · Student-selected books</p>
+          </div>
+        </div>
+
+        <div class="activity-seq">
+          <h4>Session Sequence — Unit 3 (3 Sessions)</h4>
+          <div class="steps">
+            <div class="step u3-border">
+              <div class="step-num">01</div>
+              <h5>Library Visit</h5>
+              <p>Learners browse and self-select one English picture book.</p>
+            </div>
+            <div class="step u3-border">
+              <div class="step-num">02</div>
+              <h5>Book Introduction</h5>
+              <p>Each learner introduces their book: Why did you choose it?</p>
+            </div>
+            <div class="step u3-border">
+              <div class="step-num">03</div>
+              <h5>Silent Reading</h5>
+              <p>First sustained silent reading in English during the study.</p>
+            </div>
+            <div class="step u3-border">
+              <div class="step-num">04</div>
+              <h5>Book Sharing</h5>
+              <p>Learners share a passage or image that moved them. Why this moment?</p>
+            </div>
+            <div class="step u3-border">
+              <div class="step-num">05</div>
+              <h5>Home Reading</h5>
+              <p>Optional: Continue reading at home. Bring what you found next session.</p>
+            </div>
+            <div class="step u3-border">
+              <div class="step-num">06</div>
+              <h5>Final Reflection</h5>
+              <p>How do you feel about reading English now vs. 9 weeks ago?</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- OUTCOMES -->
+  <section class="outcomes-section" id="outcomes">
+    <p
+      style="font-size:10px; font-weight:500; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:16px;">
+      What We Found</p>
+    <h2>Outcomes & Implications</h2>
+    <p>Nine workshops. Six learners. Three units. Here is what the intervention produced—and what remains open.</p>
+    <div class="outcome-cards">
+      <div class="outcome-card positive">
+        <span class="oc-tag">Student Perspective · Positive</span>
+        <h4>Increased Comfort in English Reading</h4>
+        <p>All six learners reported feeling more comfortable approaching English texts by Unit 3. The visual scaffold
+          reduced the intimidation of encountering unknown words.</p>
+      </div>
+      <div class="outcome-card positive">
+        <span class="oc-tag">Student Perspective · Positive</span>
+        <h4>Greater Confidence in Comprehension</h4>
+        <p>Learners expressed greater confidence in their ability to make meaning from English texts—even without fully
+          understanding every word.</p>
+      </div>
+      <div class="outcome-card positive">
+        <span class="oc-tag">Teacher Perspective · Positive</span>
+        <h4>Image-First Pedagogy Works</h4>
+        <p>Beginning with visual narratives—before any written text—consistently opened dialogue and lowered affective
+          barriers. Replicable and scalable.</p>
+      </div>
+      <div class="outcome-card nuanced">
+        <span class="oc-tag">Key Finding · Nuanced</span>
+        <h4>One Transformative Case</h4>
+        <p>One learner showed a qualitatively different trajectory: self-initiating reading, bringing a book from home,
+          sharing with peers—signaling Phase 3 interest emergence.</p>
+      </div>
+      <div class="outcome-card nuanced">
+        <span class="oc-tag">Challenge · Student</span>
+        <h4>Vocabulary Barriers Persist</h4>
+        <p>Unknown vocabulary remained the most cited challenge. Visual scaffolding mitigated but did not eliminate this
+          barrier—explicit vocabulary work needed.</p>
+      </div>
+      <div class="outcome-card future">
+        <span class="oc-tag">Limitation · Future Research</span>
+        <h4>No Conclusive Interest Increase</h4>
+        <p>Evidence for a sustained, measurable increase in individual interest was inconclusive. Nine sessions
+          establish conditions; longitudinal follow-up is needed to confirm Phase 3–4 development.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Aura Caterine Quilismal Prieto</strong> · Universidad Nacional de Colombia · Master in Education,
+      2024<br>Hidi & Renninger (2006) · Jolly & Bolitho (2011) · Centro Colombo Americano, Bogotá</p>
+  </footer>
+
+  <script>
+    function showUnit(n) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById('unit-' + i).classList.remove('active');
+      });
+      document.querySelectorAll('.unit-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('unit-' + n).classList.add('active');
+      document.querySelectorAll('.unit-tab')[n - 1].classList.add('active');
+    }
+
+    function revealText(id, btnId) {
+      const el = document.getElementById(id);
+      const btn = document.getElementById(btnId);
+      el.classList.toggle('revealed');
+      if (el.classList.contains('revealed')) {
+        btn.textContent = '✦ Hide the activity';
+        btn.classList.add('revealed');
+      } else {
+        btn.textContent = '✦ Reveal the activity';
+        btn.classList.remove('revealed');
+      }
+    }
+  </script>
+</body>
+
+</html>
