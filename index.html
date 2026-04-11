@@ -19,7 +19,7 @@
       --sage: #5E7259;
       --sky: #3A6EA5;
       --border: rgba(28, 17, 9, 0.1);
-      --muted: rgba(28, 17, 9, 0.45);
+      --muted: rgba(28, 17, 9, 0.58);
     }
 
     *,
@@ -441,195 +441,6 @@
     }
 
     /* ─── APP CARDS ─── */
-    .apps-section {
-      background: var(--paper);
-      padding: 80px 0;
-    }
-
-    .apps-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 60px;
-    }
-
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .app-card {
-      background: var(--cream);
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 24px rgba(28, 17, 9, 0.07);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .app-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 16px 48px rgba(28, 17, 9, 0.13);
-    }
-
-    .app-card-top {
-      height: 180px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .app-card-top .top-num {
-      font-family: 'Libre Baskerville', serif;
-      font-size: 7rem;
-      font-weight: 700;
-      opacity: 0.07;
-      position: absolute;
-      bottom: -10px;
-      right: 20px;
-      line-height: 1;
-      color: white;
-    }
-
-    .app-icon-wrap {
-      width: 72px;
-      height: 72px;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      background: rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      position: relative;
-      z-index: 1;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-    }
-
-    .app-card-top-1 {
-      background: linear-gradient(135deg, #6B2E0A 0%, #B84A1E 50%, #D4873A 100%);
-    }
-
-    .app-card-top-2 {
-      background: linear-gradient(135deg, #1A1410 0%, #2C1810 50%, #4A2810 100%);
-    }
-
-    .app-card-top-3 {
-      background: linear-gradient(135deg, #0D2340 0%, #1B4A7A 50%, #3A6EA5 100%);
-    }
-
-    .app-card-body {
-      padding: 28px 28px 24px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .app-number {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .app-title {
-      font-family: 'Libre Baskerville', serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.3;
-      margin-bottom: 14px;
-    }
-
-    .app-desc {
-      font-size: 13.5px;
-      font-weight: 300;
-      color: var(--muted);
-      line-height: 1.75;
-      flex: 1;
-      margin-bottom: 24px;
-    }
-
-    .app-tags {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-
-    .app-tag {
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 20px;
-      background: var(--paper);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    .app-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 18px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      transition: all 0.2s ease;
-      border: 1.5px solid transparent;
-    }
-
-    .app-link-1 {
-      background: var(--rust);
-      color: white;
-    }
-
-    .app-link-1:hover {
-      background: #9e3b14;
-    }
-
-    .app-link-2 {
-      background: var(--ink);
-      color: var(--gold);
-    }
-
-    .app-link-2:hover {
-      background: #0a0806;
-    }
-
-    .app-link-3 {
-      background: var(--sky);
-      color: white;
-    }
-
-    .app-link-3:hover {
-      background: #2c5a8a;
-    }
-
-    .app-link-arrow {
-      font-size: 16px;
-    }
-
-    /* ─── DIVIDER ─── */
-    .divider {
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--border), transparent);
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
     /* ─── AUTHORS SECTION ─── */
     .authors-section {
       padding: 80px 60px;
@@ -1057,10 +868,6 @@
         min-height: 380px;
       }
 
-      .apps-grid {
-        grid-template-columns: 1fr;
-      }
-
       .authors-grid {
         grid-template-columns: 1fr;
       }
@@ -1075,7 +882,6 @@
       }
 
       .section,
-      .apps-inner,
       .authors-section,
       .citation-section {
         padding-left: 24px;
@@ -1099,27 +905,211 @@
       .ribbon {
         font-size: 9px;
         gap: 12px;
+        padding: 8px 16px;
       }
 
       .ribbon-dot {
         display: none;
       }
 
-      .apps-grid {
-        grid-template-columns: 1fr;
-      }
+
 
       .hero-stats {
         gap: 20px;
       }
+
+      .hero-left {
+        padding: 40px 20px;
+      }
+
+      .hero-title {
+        font-size: clamp(1.6rem, 6vw, 2.4rem);
+      }
+
+      .hero-abstract {
+        font-size: 13px;
+        padding-left: 14px;
+      }
+
+      footer {
+        padding: 24px 20px;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-badge {
+        justify-content: center;
+      }
+
+      .citation-section {
+        padding: 32px 20px;
+      }
+
+      .citation-box {
+        padding: 24px 20px;
+      }
+
+      .section-heading {
+        font-size: clamp(1.4rem, 5vw, 2rem);
+      }
+
+      .author-card {
+        padding: 28px 20px;
+      }
+    }
+    /* ─── ACCESSIBILITY ─── */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--gold);
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 10000;
+      text-decoration: none;
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 8px;
+    }
+    *:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* ─── SITE NAV ─── */
+    .site-nav {
+      background: #1C1109;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 0 32px;
+    }
+    .site-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+    }
+    .site-nav-home {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 14px;
+      color: #E8C060;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .site-nav-home:hover { color: #FAF6EE; }
+    .site-nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+    }
+    .site-nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(250,246,238,0.55);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .site-nav-links a:hover {
+      color: #FAF6EE;
+      background: rgba(255,255,255,0.07);
+    }
+    .site-nav-links a.nav-active {
+      color: #E8C060;
+      background: rgba(232,192,96,0.1);
+    }
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--gold);
+      border: 1px solid rgba(232,192,96,0.25);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 900;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .scroll-top-btn:hover {
+      transform: translateY(-2px);
+    }
+    .nav-hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: #FAF6EE;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    @media(max-width: 700px) {
+      .nav-hamburger { display: block; }
+      .site-nav-links {
+        display: none;
+        position: absolute;
+        top: 52px;
+        left: 0;
+        right: 0;
+        background: #1C1109;
+        flex-direction: column;
+        padding: 12px 24px 18px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+        gap: 4px;
+      }
+      .site-nav-links.open { display: flex; }
+      .site-nav-links a { padding: 10px 14px; font-size: 13px; }
+      .site-nav { position: relative; }
     }
   </style>
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- SITE NAV -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-nav-home">Visual Narratives & EFL</a>
+      <button class="nav-hamburger" onclick="document.querySelector('.site-nav-links').classList.toggle('open')" aria-label="Toggle menu">&#9776;</button>
+      <ul class="site-nav-links">
+        <li><a href="index.html" class="nav-active">Home</a></li>
+        <li><a href="phase-journey.html">Phase Journey</a></li>
+        <li><a href="workshop-simulator.html">Workshop</a></li>
+        <li><a href="research-dashboard.html">Research Dashboard</a></li>
+        <li><a href="#authors">Authors</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
 
   <!-- RIBBON -->
-  <div class="ribbon">
+  <div class="ribbon" role="banner">
     <strong>AERA Annual Meeting 2026</strong>
     <span class="ribbon-dot"></span>
     <span>Roundtable Presentation</span>
@@ -1189,91 +1179,6 @@
       <div class="scroll-line"></div>
     </div>
   </section>
-
-  <!-- APP CARDS -->
-  <section class="apps-section" id="apps">
-    <div class="apps-inner">
-      <p class="section-eye">Three Interactive Modules</p>
-      <h2 class="section-heading">Explore the Research <em>Interactively</em></h2>
-      <p class="section-sub">Each module presents the work from a different entry point—theoretical, experiential, and
-        analytical. Open any module in your browser.</p>
-
-      <div class="apps-grid">
-
-        <!-- APP 1 -->
-        <div class="app-card">
-          <div class="app-card-top app-card-top-1">
-            <div class="app-icon-wrap">🔄</div>
-            <span class="top-num">I</span>
-          </div>
-          <div class="app-card-body">
-            <p class="app-number">Module 01</p>
-            <h3 class="app-title">The Four-Phase Interest Journey</h3>
-            <p class="app-desc">An interactive timeline mapping how learners moved through Hidi & Renninger's four
-              phases. Each phase card expands to reveal the workshop activities, visual materials, pedagogical design
-              rationale, and observed learner responses from that stage.</p>
-            <div class="app-tags">
-              <span class="app-tag">Theory-forward</span>
-              <span class="app-tag">Phase model</span>
-              <span class="app-tag">Expandable cards</span>
-            </div>
-            <a href="phase-journey.html" class="app-link app-link-1">
-              Open Module <span class="app-link-arrow">→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- APP 2 -->
-        <div class="app-card">
-          <div class="app-card-top app-card-top-2">
-            <div class="app-icon-wrap">🎨</div>
-            <span class="top-num">II</span>
-          </div>
-          <div class="app-card-body">
-            <p class="app-number">Module 02</p>
-            <h3 class="app-title">Simulated Workshop Experience</h3>
-            <p class="app-desc">Step inside the classroom. Navigate through all three instructional units—Paintings,
-              Illustrated Books, English Picture Books—with reveal interactions that simulate how learners encountered
-              each activity. Theory sidebars explain the design behind each move.</p>
-            <div class="app-tags">
-              <span class="app-tag">Experiential</span>
-              <span class="app-tag">Unit navigator</span>
-              <span class="app-tag">Reveal interactions</span>
-            </div>
-            <a href="workshop-simulator.html" class="app-link app-link-2">
-              Open Module <span class="app-link-arrow">→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- APP 3 -->
-        <div class="app-card">
-          <div class="app-card-top app-card-top-3">
-            <div class="app-icon-wrap">📊</div>
-            <span class="top-num">III</span>
-          </div>
-          <div class="app-card-body">
-            <p class="app-number">Module 03</p>
-            <h3 class="app-title">Research Summary Dashboard</h3>
-            <p class="app-desc">A five-panel academic reference: Problem → Theoretical Framework → Methodology →
-              Findings → Implications. Includes an animated Four-Phase diagram, expandable Jolly & Bolitho design
-              stages, key findings with nuanced caveats, and implications for practice and future research.</p>
-            <div class="app-tags">
-              <span class="app-tag">Academic</span>
-              <span class="app-tag">5-panel nav</span>
-              <span class="app-tag">Full summary</span>
-            </div>
-            <a href="research-dashboard.html" class="app-link app-link-3">
-              Open Module <span class="app-link-arrow">→</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
 
   <!-- AUTHORS -->
   <section class="authors-section" id="authors">
@@ -1440,6 +1345,15 @@
       <span>Interactive Presentation</span>
     </div>
   </footer>
+
+  </main>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr;</button>
+  <script>
+    window.addEventListener('scroll', function() {
+      document.getElementById('scrollTopBtn').classList.toggle('visible', window.scrollY > 300);
+    });
+  </script>
 
 </body>
 

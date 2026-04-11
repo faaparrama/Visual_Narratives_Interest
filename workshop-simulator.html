@@ -17,7 +17,7 @@
       --gold: #C9A44A;
       --gold-light: #E8C97A;
       --cream: #F5EDD8;
-      --muted: rgba(245, 237, 216, 0.45);
+      --muted: rgba(245, 237, 216, 0.58);
       --u1: #8B6914;
       --u2: #5C3D2E;
       --u3: #2E4057;
@@ -707,11 +707,376 @@
       background: rgba(74, 144, 217, 0.15);
       color: var(--accent-u3);
     }
+
+    /* ── Mini Gallery ── */
+    .mini-gallery {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .mini-gallery-thumb {
+      width: 90px;
+      height: 90px;
+      border-radius: 8px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .mini-gallery-thumb:hover {
+      transform: scale(1.08);
+      border-color: var(--gold);
+      box-shadow: 0 4px 20px rgba(201, 164, 74, 0.25);
+    }
+
+    .mini-gallery-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 10px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Lightbox Overlay ── */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(10, 8, 6, 0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 85vw;
+      max-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 12px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -40px;
+      right: -10px;
+      background: none;
+      border: none;
+      color: var(--cream);
+      font-size: 28px;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .lightbox-close:hover {
+      opacity: 1;
+    }
+
+    .lightbox-caption {
+      position: absolute;
+      bottom: -36px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      font-size: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .lightbox-nav:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .lightbox-prev {
+      left: -60px;
+    }
+
+    .lightbox-next {
+      right: -60px;
+    }
+
+    @media (max-width: 600px) {
+      .mini-gallery-thumb {
+        width: 70px;
+        height: 70px;
+      }
+
+      .lightbox-prev {
+        left: 5px;
+      }
+
+      .lightbox-next {
+        right: 5px;
+      }
+
+      .lightbox-content {
+        max-width: 95vw;
+      }
+
+      .hero {
+        padding: 50px 20px;
+        min-height: 70vh;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.6rem, 6vw, 2.4rem);
+      }
+
+      .unit-tabs {
+        flex-direction: column;
+      }
+
+      .unit-tab {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 14px 16px;
+        flex-direction: row;
+        justify-content: center;
+      }
+
+      .unit-tab:last-child {
+        border-bottom: none;
+      }
+
+      #units {
+        padding: 40px 16px;
+      }
+
+      .exp-card-header {
+        padding: 16px;
+      }
+
+      .exp-card-body {
+        padding: 16px;
+      }
+
+      .theory-sidebar {
+        padding: 20px 16px;
+      }
+
+      .outcome-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .outcome-card {
+        padding: 18px 16px;
+      }
+
+      footer {
+        padding: 20px 16px;
+        text-align: center;
+      }
+    }
+
+    /* ─── ACCESSIBILITY ─── */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--gold);
+      color: #0f0d0b;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 10000;
+      text-decoration: none;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 8px; }
+    *:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* ─── SITE NAV ─── */
+    .site-nav {
+      background: #0f0d0b;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 0 32px;
+    }
+    .site-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+    }
+    .site-nav-home {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .site-nav-home:hover { color: var(--cream); }
+    .site-nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+    }
+    .site-nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(245,237,216,0.55);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .site-nav-links a:hover {
+      color: var(--cream);
+      background: rgba(255,255,255,0.07);
+    }
+    .site-nav-links a.nav-active {
+      color: var(--gold);
+      background: rgba(201,164,74,0.1);
+    }
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--gold);
+      border: 1px solid rgba(201,164,74,0.25);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 900;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+    .scroll-top-btn.visible { opacity: 1; pointer-events: all; }
+    .scroll-top-btn:hover { transform: translateY(-2px); }
+    .nav-hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--cream);
+      font-size: 22px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    @media(max-width: 700px) {
+      .nav-hamburger { display: block; }
+      .site-nav-links {
+        display: none;
+        position: absolute;
+        top: 52px;
+        left: 0;
+        right: 0;
+        background: #0f0d0b;
+        flex-direction: column;
+        padding: 12px 24px 18px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+        gap: 4px;
+      }
+      .site-nav-links.open { display: flex; }
+      .site-nav-links a { padding: 10px 14px; font-size: 13px; }
+      .site-nav { position: relative; }
+    }
+
+    /* ─── PREV / NEXT NAV ─── */
+    .page-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(245,237,216,0.1);
+      gap: 16px;
+    }
+    .page-nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(245,237,216,0.55);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid rgba(245,237,216,0.12);
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .page-nav a:hover {
+      color: var(--cream);
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(245,237,216,0.25);
+    }
+    .page-nav .nav-spacer { flex: 1; }
   </style>
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
+  <!-- SITE NAV -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-nav-home">Visual Narratives & EFL</a>
+      <button class="nav-hamburger" onclick="document.querySelector('.site-nav-links').classList.toggle('open')" aria-label="Toggle menu">&#9776;</button>
+      <ul class="site-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="phase-journey.html">Phase Journey</a></li>
+        <li><a href="workshop-simulator.html" class="nav-active">Workshop</a></li>
+        <li><a href="research-dashboard.html">Research Dashboard</a></li>
+        <li><a href="index.html#authors">Authors</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
   <!-- HERO -->
   <section class="hero">
     <div class="hero-bg"></div>
@@ -790,6 +1155,12 @@
               <p class="reveal-content">A Colombian landscape painting fills the room. Vibrant colors, familiar shapes,
                 a world both known and unfamiliar. No words. No English text. Just the image.<br><br><em>What story does
                   this painting tell you?</em></p>
+              <div class="mini-gallery" data-gallery="paintings">
+                <img class="mini-gallery-thumb" src="Pictures/1. Paintings/CarlosQuinones.jpg" alt="Carlos Quiñones – Colombian landscape" data-caption="Carlos Quiñones" onclick="openLightbox('paintings', 0)">
+                <img class="mini-gallery-thumb" src="Pictures/1. Paintings/j-marin-pintura-figura-el-borracho.jpg" alt="Jorge Marín – El Borracho" data-caption="Jorge Marín – El Borracho" onclick="openLightbox('paintings', 1)">
+                <img class="mini-gallery-thumb" src="Pictures/1. Paintings/jorge-Marin-pinto.jpg" alt="Jorge Marín – Pintor" data-caption="Jorge Marín – Pintor" onclick="openLightbox('paintings', 2)">
+              </div>
+              <p class="mini-gallery-label">Click a painting to enlarge</p>
             </div>
             <button class="reveal-btn" id="revbtn1" onclick="revealText('rev1','revbtn1')">✦ Reveal the learner
               activity</button>
@@ -892,6 +1263,15 @@
               <p class="reveal-content">The Ant and the Grasshopper. Before reading a single word, learners study the
                 illustrations. Who are these characters? What is happening? What do you predict?<br><br><em>Let the
                   images do the talking.</em></p>
+              <div class="mini-gallery" data-gallery="illustrated">
+                <img class="mini-gallery-thumb" src="Pictures/2. Illustrated_Books/andt-grasshopper-1.png" alt="The Ant and the Grasshopper – Page 1" data-caption="The Ant and the Grasshopper – 1" onclick="openLightbox('illustrated', 0)">
+                <img class="mini-gallery-thumb" src="Pictures/2. Illustrated_Books/ant-grasshopper-2.png" alt="The Ant and the Grasshopper – Page 2" data-caption="The Ant and the Grasshopper – 2" onclick="openLightbox('illustrated', 1)">
+                <img class="mini-gallery-thumb" src="Pictures/2. Illustrated_Books/ant-grasshopper-3.png" alt="The Ant and the Grasshopper – Page 3" data-caption="The Ant and the Grasshopper – 3" onclick="openLightbox('illustrated', 2)">
+                <img class="mini-gallery-thumb" src="Pictures/2. Illustrated_Books/Osvaldo-the-snail-1.png" alt="Osvaldo the Snail – Page 1" data-caption="Osvaldo the Snail – 1" onclick="openLightbox('illustrated', 3)">
+                <img class="mini-gallery-thumb" src="Pictures/2. Illustrated_Books/Osvaldo-the-snail-2.png" alt="Osvaldo the Snail – Page 2" data-caption="Osvaldo the Snail – 2" onclick="openLightbox('illustrated', 4)">
+                <img class="mini-gallery-thumb" src="Pictures/2. Illustrated_Books/Osvaldo-the-snail-3.png" alt="Osvaldo the Snail – Page 3" data-caption="Osvaldo the Snail – 3" onclick="openLightbox('illustrated', 5)">
+              </div>
+              <p class="mini-gallery-label">Click an illustration to enlarge</p>
             </div>
             <button class="reveal-btn" id="revbtn2" onclick="revealText('rev2','revbtn2')">✦ Reveal the reading
               activity</button>
@@ -900,6 +1280,10 @@
               <p class="reveal-content">The teacher reads aloud. Learners follow the images. Unknown words are clarified
                 through the picture context. Then learners take turns reading. The story becomes a shared experience—not
                 a test.<br><br>Oswaldo the Snail: learners create their own ending from the final illustration.</p>
+              <div class="mini-gallery" data-gallery="drawing">
+                <img class="mini-gallery-thumb" src="Pictures/Student_Drawing.png" alt="Student drawing – own ending for Osvaldo the Snail" data-caption="Student Drawing – Creating their own ending" onclick="openLightbox('drawing', 0)">
+              </div>
+              <p class="mini-gallery-label">Click to see a student's drawing</p>
             </div>
             <div
               style="margin-top:16px; padding:14px; background:rgba(193,68,14,0.07); border-radius:6px; border-left:3px solid var(--accent-u2);">
@@ -994,6 +1378,12 @@
               <p class="reveal-content">Learners walk into the library. No assigned book. The task: find one English
                 book that speaks to you. Browse the covers. Read the back. Choose.<br><br><em>This is your reading. Your
                   choice.</em></p>
+              <div class="mini-gallery" data-gallery="picturebooks">
+                <img class="mini-gallery-thumb" src="Pictures/3. English_Picture_Books/The-cat-in-the-hat.jpg" alt="The Cat in the Hat" data-caption="The Cat in the Hat" onclick="openLightbox('picturebooks', 0)">
+                <img class="mini-gallery-thumb" src="Pictures/3. English_Picture_Books/Little-Beauty.png" alt="Little Beauty" data-caption="Little Beauty" onclick="openLightbox('picturebooks', 1)">
+                <img class="mini-gallery-thumb" src="Pictures/3. English_Picture_Books/The-Stray-Dog.png" alt="The Stray Dog" data-caption="The Stray Dog" onclick="openLightbox('picturebooks', 2)">
+              </div>
+              <p class="mini-gallery-label">Click a book cover to enlarge</p>
             </div>
             <button class="reveal-btn" id="revbtn3" onclick="revealText('rev3','revbtn3')">✦ Reveal the sharing
               activity</button>
@@ -1130,7 +1520,24 @@
   <footer>
     <p><strong>Aura Caterine Quilismal Prieto</strong> · Universidad Nacional de Colombia · Master in Education,
       2024<br>Hidi & Renninger (2006) · Jolly & Bolitho (2011) · Centro Colombo Americano, Bogotá</p>
+    <div class="page-nav">
+      <a href="phase-journey.html">&larr; Phase Journey</a>
+      <span class="nav-spacer"></span>
+      <a href="research-dashboard.html">Research Dashboard &rarr;</a>
+    </div>
   </footer>
+  </main>
+
+  <!-- Lightbox Overlay -->
+  <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox(event)" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close image viewer">&times;</button>
+      <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)" aria-label="Previous image">&#8249;</button>
+      <img id="lightbox-img" src="" alt="">
+      <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)" aria-label="Next image">&#8250;</button>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
 
   <script>
     function showUnit(n) {
@@ -1154,7 +1561,74 @@
         btn.classList.remove('revealed');
       }
     }
+
+    /* ── Lightbox ── */
+    let currentGallery = [];
+    let currentIndex = 0;
+
+    let lastFocusedElement = null;
+
+    function openLightbox(galleryName, index) {
+      lastFocusedElement = document.activeElement;
+      const gallery = document.querySelector(`.mini-gallery[data-gallery="${galleryName}"]`);
+      const thumbs = gallery.querySelectorAll('.mini-gallery-thumb');
+      currentGallery = Array.from(thumbs).map(img => ({
+        src: img.src,
+        caption: img.dataset.caption || ''
+      }));
+      currentIndex = index;
+      showLightboxImage();
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+      document.querySelector('.lightbox-close').focus();
+    }
+
+    function showLightboxImage() {
+      const item = currentGallery[currentIndex];
+      document.getElementById('lightbox-img').src = item.src;
+      document.getElementById('lightbox-img').alt = item.caption;
+      document.getElementById('lightbox-caption').textContent = item.caption;
+      // hide nav arrows if only one image
+      document.querySelector('.lightbox-prev').style.display = currentGallery.length > 1 ? 'flex' : 'none';
+      document.querySelector('.lightbox-next').style.display = currentGallery.length > 1 ? 'flex' : 'none';
+    }
+
+    function closeLightbox(e) {
+      if (e && e.target !== document.getElementById('lightbox')) return;
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    function navigateLightbox(dir) {
+      currentIndex = (currentIndex + dir + currentGallery.length) % currentGallery.length;
+      showLightboxImage();
+    }
+
+    document.addEventListener('keydown', function (e) {
+      const lb = document.getElementById('lightbox');
+      if (!lb.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      if (e.key === 'ArrowRight') navigateLightbox(1);
+      if (e.key === 'Tab') {
+        const focusable = lb.querySelectorAll('button:not([style*="display: none"])');
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+        } else {
+          if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
+    });
+
+    window.addEventListener('scroll', function() {
+      document.getElementById('scrollTopBtn').classList.toggle('visible', window.scrollY > 300);
+    });
   </script>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr;</button>
 </body>
 
 </html>

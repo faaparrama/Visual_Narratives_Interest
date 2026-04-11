@@ -613,11 +613,215 @@
     footer strong {
       color: rgba(250, 243, 232, 0.55);
     }
+
+    @media(max-width: 600px) {
+      .hero {
+        padding: 50px 20px 40px;
+      }
+      .hero h1 {
+        font-size: clamp(1.5rem, 6vw, 2.2rem);
+      }
+      .hero-sub {
+        font-size: 13px;
+      }
+      .hero-meta {
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .phases-section {
+        padding: 40px 20px;
+      }
+      .phases-section h2 {
+        font-size: 1.5rem;
+      }
+      .phase-card {
+        gap: 16px;
+      }
+      .phase-main {
+        padding: 18px 16px;
+      }
+      .findings-section {
+        padding: 40px 20px;
+      }
+      .finding-card {
+        padding: 18px 16px;
+      }
+      footer {
+        padding: 20px;
+        text-align: center;
+      }
+    }
+
+    /* ─── ACCESSIBILITY ─── */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--amber);
+      color: var(--brown);
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 10000;
+      text-decoration: none;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 8px; }
+    *:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    /* ─── SITE NAV ─── */
+    .site-nav {
+      background: #1C1109;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 0 32px;
+    }
+    .site-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+    }
+    .site-nav-home {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      color: #E8A838;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .site-nav-home:hover { color: #FAF3E8; }
+    .site-nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+    }
+    .site-nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(250,243,232,0.55);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .site-nav-links a:hover {
+      color: #FAF3E8;
+      background: rgba(255,255,255,0.07);
+    }
+    .site-nav-links a.nav-active {
+      color: #E8A838;
+      background: rgba(232,168,56,0.1);
+    }
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brown);
+      color: var(--amber);
+      border: 1px solid rgba(232,168,56,0.25);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 900;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .scroll-top-btn.visible { opacity: 1; pointer-events: all; }
+    .scroll-top-btn:hover { transform: translateY(-2px); }
+    .nav-hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: #FAF3E8;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    @media(max-width: 700px) {
+      .nav-hamburger { display: block; }
+      .site-nav-links {
+        display: none;
+        position: absolute;
+        top: 52px;
+        left: 0;
+        right: 0;
+        background: #1C1109;
+        flex-direction: column;
+        padding: 12px 24px 18px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+        gap: 4px;
+      }
+      .site-nav-links.open { display: flex; }
+      .site-nav-links a { padding: 10px 14px; font-size: 13px; }
+      .site-nav { position: relative; }
+    }
+
+    /* ─── PREV / NEXT NAV ─── */
+    .page-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(250,243,232,0.1);
+      gap: 16px;
+    }
+    .page-nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(250,243,232,0.55);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid rgba(250,243,232,0.12);
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .page-nav a:hover {
+      color: #FAF3E8;
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(250,243,232,0.25);
+    }
+    .page-nav .nav-spacer { flex: 1; }
   </style>
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
+  <!-- SITE NAV -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-nav-home">Visual Narratives & EFL</a>
+      <button class="nav-hamburger" onclick="document.querySelector('.site-nav-links').classList.toggle('open')" aria-label="Toggle menu">&#9776;</button>
+      <ul class="site-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="phase-journey.html" class="nav-active">Phase Journey</a></li>
+        <li><a href="workshop-simulator.html">Workshop</a></li>
+        <li><a href="research-dashboard.html">Research Dashboard</a></li>
+        <li><a href="index.html#authors">Authors</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
   <section class="hero">
     <p class="hero-label">AERA 2026 · Roundtable Presentation</p>
     <h1>The <em>Four-Phase</em> Journey of Interest Development in EFL Reading</h1>
@@ -955,7 +1159,13 @@
   <footer>
     <p><strong>Aura Caterine Quilismal Prieto</strong> · Universidad Nacional de Colombia · Master in Education, 2024 ·
       Hidi & Renninger Four-Phase Model of Interest Development</p>
+    <div class="page-nav">
+      <a href="index.html">&larr; Home</a>
+      <span class="nav-spacer"></span>
+      <a href="workshop-simulator.html">Workshop &rarr;</a>
+    </div>
   </footer>
+  </main>
 
   <script>
     function togglePhase(id) {
@@ -968,7 +1178,13 @@
     }
     // Open first phase by default
     togglePhase('p1');
+
+    window.addEventListener('scroll', function() {
+      document.getElementById('scrollTopBtn').classList.toggle('visible', window.scrollY > 300);
+    });
   </script>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr;</button>
 </body>
 
 </html>
